@@ -37,7 +37,6 @@ button[disabled]{opacity:.6;cursor:wait}
   <h1>Alyson <i>&amp;</i> Kartik</h1>
   <p class="d">September 4, 2027 · Lake Tahoe</p>
   <form id="f"><input id="p" type="password" placeholder="Password" aria-label="Password" autocomplete="off" autocapitalize="none"><button type="submit" id="b">Enter</button></form>
-  <label class="r"><input id="r" type="checkbox"> Remember me on this device</label>
   <p id="m" role="status"></p>
 </main>
 <script>
@@ -71,17 +70,17 @@ button[disabled]{opacity:.6;cursor:wait}
     for(var i=0;i<d.length;i+=32){cv.setUint32(0,i/32);var ks=sha(cat(k,c));for(var j=0;j<32&&i+j<d.length;j++)d[i+j]^=ks[j]}
     return new TextDecoder().decode(d)}
   function show(html){document.open();document.write(html);document.close()}
-  var f=document.getElementById('f'),inp=document.getElementById('p'),m=document.getElementById('m'),btn=document.getElementById('b'),rem=document.getElementById('r');
+  var f=document.getElementById('f'),inp=document.getElementById('p'),m=document.getElementById('m'),btn=document.getElementById('b');
   function get(s){try{return s.getItem('ak-key')}catch(e){return null}}
   try{localStorage.removeItem('ak-pass')}catch(e){}
-  try{var s=get(sessionStorage)||get(localStorage);if(s){var h0=open(s);if(h0){document.documentElement.style.visibility='hidden';addEventListener('load',function(){setTimeout(function(){show(h0)},0)})}}}catch(e){}
+  try{var s=get(localStorage)||get(sessionStorage);if(s){var h0=open(s);if(h0){document.documentElement.style.visibility='hidden';addEventListener('load',function(){setTimeout(function(){show(h0)},0)})}}}catch(e){}
   f.addEventListener('submit',function(e){
     e.preventDefault();if(btn.disabled||!inp.value.trim())return;
     m.textContent='Checking…';btn.disabled=true;
     fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'gate',pw:inp.value.slice(0,80)})})
       .then(function(r){return r.json()}).then(function(j){
         var html=j&&j.ok&&j.key?open(j.key):null;
-        if(html){try{sessionStorage.setItem('ak-key',j.key);if(rem.checked)localStorage.setItem('ak-key',j.key)}catch(x){}show(html);return}
+        if(html){try{localStorage.setItem('ak-key',j.key)}catch(x){}show(html);return}
         btn.disabled=false;
         m.textContent=j&&j.locked?'Too many wrong tries today. Please try again tomorrow.':j&&j.ok===false&&!j.error?'That password is not right. It is on your invitation.':'Something went wrong. Please try again in a minute.';
         inp.select()})
